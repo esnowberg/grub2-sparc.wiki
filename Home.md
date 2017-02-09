@@ -48,7 +48,7 @@ The following warning can be ignored for now:
 
 **Prerequisites**
 
-Before trying to install GRUB on your system, verify your firmware supports GPT.  There are a few ways to check this.  If you can get to the OPB prompt, there is a property located here:
+Before trying to install GRUB on your system, verify your firmware supports GPT.  There are a few ways to check this.  If you can get to the OBP prompt, there is a property located here:
 
     {0} ok cd /packages/disk-label
     {0} ok .properties
