@@ -60,7 +60,7 @@ Before trying to install GRUB on your system, verify your firmware supports GPT.
 
 If you see gpt, then you are all set.
 
-If you don't want go into OBP, from within Linux you can find this with either of the following methods:
+If you don't want to go into OBP, from within Linux you can find this with either of the following methods:
 
     prtconf -pv | grep -c gpt
 
