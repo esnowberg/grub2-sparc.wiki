@@ -112,7 +112,7 @@ Then install grub on the disk.
 
 After the grub-install completes, SILO has been removed and GRUB has been installed.
 
-Now issue the following command, with the partition containing the BIOS boot parition, to get your OBP boot path:
+Now issue the following command, with the partition containing the BIOS boot partition, to get your OBP boot path:
 
     $ grub-ofpathname /dev/sda2 
     /pci@306/pci@1/LSI,mrsas@0/disk@0:b
