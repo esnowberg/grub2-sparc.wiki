@@ -40,7 +40,7 @@ The following warning can be ignored for now:
     blocklists.  However, blocklists are UNRELIABLE and their use is discouraged..
     Installation finished. No error reported.
 
-### Installation Instructions for SPARC T4 hardware with GPT support
+### Installation Instructions for SPARC T4 and above hardware with GPT support
 
 **Prerequisites**
 
