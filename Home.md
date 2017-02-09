@@ -7,7 +7,7 @@ This is a staging site for SPARC specific patches that will at some point go ups
     $ ./configure
     $ make && make install
 
-### Installation Instructions for SPARC T3 and below ONLY  (these systems do not support GPT)
+### Installation Instructions for SPARC T3 and below ONLY
 
 GRUB embedding is not currently supported on these SPARC systems. At this time, always install GRUB on the /boot partition. For example, do not try to install it on /dev/sdb. This could destroy your partition table and you could lose everything on your disk.
 
