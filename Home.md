@@ -2,6 +2,10 @@
 
 This is a staging site for SPARC specific patches that will at some point go upstream.
 
+Currently staged patches are located in the following branch:<br>
+    https://github.com/esnowberg/grub2-sparc/tree/sparc-next-v2
+
+
 ### Building
     $ ./autogen.sh
     $ ./configure
