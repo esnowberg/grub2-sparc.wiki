@@ -1,6 +1,6 @@
 ### Introduction
 
-This is a staging site for SPARC specific patches that will at some point go upstream.
+This is a staging site for SPARC specific patches that will, at some point, go upstream.
 
 Currently staged SPARC patches are located in the following branch:<br>
     https://github.com/esnowberg/grub2-sparc/tree/sparc-next-v2
@@ -60,7 +60,7 @@ Before trying to install GRUB on your system, verify your firmware supports GPT.
 
 If you see gpt, then you are all set.
 
-If you don't want to go into OBP, from within Linux you can find this with either of the following methods:
+If you don't want to go into OBP, from within Linux, you can find this with either of the following methods:
 
     prtconf -pv | grep -c gpt
 
@@ -68,7 +68,7 @@ or you can look for the existence of the following file:
 
     /sys/firmware/devicetree/base/packages/disk-label/gpt
 
-If you do not see GPT with any of the methods above, a firmware update is in order before moving forward.
+If you do not see GPT with any of the methods above, a firmware update is necessary before moving forward.
 
 Next, verify your disk contains a BIOS boot partition. This can be done with:
 
@@ -86,7 +86,7 @@ Verify there is a partition with the bios-grub flag set. As seen below in partit
      2      1075MB  1076MB  1049kB                     bios_grub
      3      1076MB  2995GB  2994GB                     lvm
 
-If this partition is not here, then repartition your drive similar to the example above.  Things that are currently required for the BIOS Boot Partition, is that the /boot partition **must** be the first partition on the disk.  All the other partitions including the BIOS Boot Partition (bios_grub) can be anywhere else on the disk.  Also note, the /boot partition should NOT have the boot flag set.
+If this partition is not here, then repartition your drive similar to the example above.  Things that are currently required for the BIOS Boot Partition, is that the /boot partition **must** be the first partition on the disk.  All the other partitions, including the BIOS Boot Partition (bios_grub), can be anywhere else on the disk.  Also note, the /boot partition should NOT have the boot flag set.
 
 If you do not want to repartition your drive and continue to use SUN/VTOC, then proceed to the installation instructions above for SPARC T3 and below hardware.
 
