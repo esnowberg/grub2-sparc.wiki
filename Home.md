@@ -3,7 +3,7 @@
 This is a staging site for SPARC specific patches that will, at some point, go upstream.
 
 Currently staged SPARC patches are located in the following branch:<br>
-    https://github.com/esnowberg/grub2-sparc/tree/sparc-next-v2
+    https://github.com/esnowberg/grub2-sparc/tree/sparc-next-v3
 
 
 ### Building
@@ -19,8 +19,6 @@ GRUB embedding is not currently supported on these SPARC systems. At this time, 
 
 Verify the following is set in the /etc/default/grub file:
 
-    GRUB_TERMINAL_OUTPUT="console"
-    GRUB_DISABLE_RECOVERY="true"
     GRUB_PRELOAD_MODULES="iso9660"
 
 Also make sure there is a grub directory on your system:
@@ -74,26 +72,24 @@ Next, verify your disk contains a BIOS boot partition. This can be done with:
 
     $ parted /dev/sda print
 
-Verify there is a partition with the bios-grub flag set. As seen below in partition #2:
+Verify there is a partition with the bios-grub flag set. As seen below in partition #1:
 
-    Model: LSI MR9361-8i (scsi) 
-    Disk /dev/sda: 2995GB
-    Sector size (logical/physical): 512B/512B
-    Partition Table: gpt
+Model: HGST H101860SFSUN600G (scsi)
+Disk /dev/sdd: 600GB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
 
-    Number  Start   End     Size    File system  Name  Flags
-     1      1049kB  1075MB  1074MB  ext3  
-     2      1075MB  1076MB  1049kB                     bios_grub
-     3      1076MB  2995GB  2994GB                     lvm
+Number  Start   End     Size    File system  Name       Flags
+ 1      1049kB  8389kB  7340kB               bios_grub  bios_grub
+ 2      8389kB  1151MB  1143MB  ext3         boot
+ 3      1151MB  600GB   599GB                lvm
 
-If this partition is not here, then repartition your drive similar to the example above.  Things that are currently required for the BIOS Boot Partition, is that the /boot partition **must** be the first partition on the disk.  All the other partitions, including the BIOS Boot Partition (bios_grub), can be anywhere else on the disk.  Also note, the /boot partition should NOT have the boot flag set.
+If this partition is not here, then repartition your drive similar to the example above.  Note, the /boot partition should NOT have the boot flag set.
 
 If you do not want to repartition your drive and continue to use SUN/VTOC, then proceed to the installation instructions above for SPARC T3 and below hardware.
 
 Next, verify the following is set in the /etc/default/grub file:
 
-    GRUB_TERMINAL_OUTPUT="console"
-    GRUB_DISABLE_RECOVERY="true"
     GRUB_PRELOAD_MODULES="iso9660"
 
 Also make sure there is a grub directory on your system:
@@ -112,9 +108,22 @@ Then install grub on the disk.
 
 After the grub-install completes, SILO has been removed and GRUB has been installed.
 
-Now issue the following command, with the partition containing the BIOS boot partition, to get your OBP boot path:
 
-    $ grub-ofpathname /dev/sda2 
-    /pci@306/pci@1/LSI,mrsas@0/disk@0:b
+**How to obtain the OBP boot path if the BIOS Boot partition is on the first partition**
+
+Issue the following command to get your OBP boot path:
+
+    $ grub-ofpathname /dev/sda
+    /pci@302/pci@2/pci@0/pci@17/LSI,sas@0/disk@w5000cca02f037d6d,0
+
+The path returned is your new boot path that should be supplied to OBP to boot your kernel.
+
+
+**How to obtain the OBP boot path if the BIOS Boot partition is NOT the first partition**
+
+If your BIOS boot partition is NOT the first partition on the disk.  Issue the grub-ofpathname command with the partition containing the BIOS boot partition, to get your OBP boot path.  In the example below, the second partition contains the BIOS boot partition:
+
+    $ grub-ofpathname /dev/sda2
+    /pci@302/pci@2/pci@0/pci@17/LSI,sas@0/disk@w5000cca02f037d6d,0:b
 
 The path returned is your new boot path that should be supplied to OBP to boot your kernel.
