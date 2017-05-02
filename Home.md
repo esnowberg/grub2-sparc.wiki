@@ -3,7 +3,7 @@
 This is a staging site for SPARC specific patches that will, at some point, go upstream.
 
 Currently staged SPARC patches are located in the following branch:<br>
-    https://github.com/esnowberg/grub2-sparc/tree/sparc-next-v3
+    https://github.com/esnowberg/grub2-sparc/tree/sparc-next-v4
 
 
 ### Building
