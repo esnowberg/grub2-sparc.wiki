@@ -8,7 +8,7 @@ Currently staged SPARC patches are located in the following branch:<br>
 
 ### Building
     $ ./autogen.sh
-    $ CC="/usr/bin/gcc -no-pie" ./configure
+    $ CC="/usr/bin/gcc -fno-PIE -no-pie" ./configure
     $ make && make install
 
 ### Installation Instructions for SPARC T3 and below
